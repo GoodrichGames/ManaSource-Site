@@ -19,3 +19,6 @@ out/
 /local-docs
 /offline-scripts
 /source-images
+
+.claude/
+.agents/

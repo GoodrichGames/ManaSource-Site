@@ -52,14 +52,11 @@
     box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5);
   }
 
+  // A banner has no backing of its own: the cave scene and the cursor light show through it, and only
+  // the gold lines above and below mark its edges.
   &.banner {
     &::before {
-      background: linear-gradient(90deg, transparent, rgba(6, 10, 12, 0.85) 12%, rgba(6, 10, 12, 0.85) 88%, transparent);
-      -webkit-backdrop-filter: none;
-      backdrop-filter: none;
-      border: none;
-      border-image: none;
-      box-shadow: none;
+      content: none;
     }
 
     &::after {

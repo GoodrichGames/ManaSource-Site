@@ -1,15 +1,37 @@
+@use "sass:math";
 @use "../../../styles/scss/colors.scss" as *;
 @use "../../../styles/scss/breakpoints.scss" as *;
+@use "../../../styles/scss/cards.scss" as *;
 
 $card-width: 220px;
 $card-width-phone: 180px;
 $overlap: 34px;
+$overlap-share: math.div($overlap, $card-width);
+// Each card turns about a point this many card heights below its top edge.
+$pivot-depth: 1.2;
 
+// --fan-count and --fan-outer-angle come from CardFan.js. --fan-room is the width the fan may fill;
+// it defaults to the fan's own width and a parent can set it when that width depends on the cards.
 .fan {
   display: flex;
   justify-content: center;
   align-items: flex-start;
   padding: 24px 0 36px;
+  // Width of the whole fan in card widths: the overlapping row, plus how far the top corner of each
+  // outer card swings past its edge when turned.
+  --fan-span: calc(
+    var(--fan-count) * #{1 - $overlap-share} + #{$overlap-share}
+    + cos(var(--fan-outer-angle)) - 1
+    + #{2 * $pivot-depth} * var(--card-height-share) * sin(var(--fan-outer-angle))
+  );
+}
+
+.class {
+  --card-height-share: #{math.div(1, $class-card-width-share)};
+}
+
+.action {
+  --card-height-share: #{math.div(1, $action-card-width-share)};
 }
 
 .slot {
@@ -17,7 +39,7 @@ $overlap: 34px;
   flex: 0 0 auto;
   width: $card-width;
   margin: 0 (-$overlap * 0.5);
-  transform-origin: 50% 120%;
+  transform-origin: 50% ($pivot-depth * 100%);
   transform: rotate(var(--fan-angle, 0deg)) translateY(var(--fan-drop, 0px));
   transition: transform 350ms cubic-bezier(0.2, 0.7, 0.2, 1);
 
@@ -25,6 +47,14 @@ $overlap: 34px;
   &:has(:focus-visible) {
     z-index: 2;
     transform: rotate(calc(var(--fan-angle, 0deg) * 0.5)) translateY(-18px);
+  }
+}
+
+@supports (width: calc(1px * sin(1deg))) {
+  .slot {
+    --card-size: min(#{$card-width}, calc(var(--fan-room, 100%) / var(--fan-span)));
+    width: var(--card-size);
+    margin: 0 calc(var(--card-size) * #{-$overlap-share * 0.5});
   }
 }
 
@@ -43,13 +73,7 @@ $overlap: 34px;
     box-shadow: 0 0 0 2px $primary-color-highlight, 0 16px 40px rgba(0, 0, 0, 0.7);
   }
 
-  .class & {
-    aspect-ratio: 2200 / 3800;
-  }
-
-  .action & {
-    aspect-ratio: 3000 / 4200;
-  }
+  aspect-ratio: 1 / var(--card-height-share);
 }
 
 .inner {
@@ -109,47 +133,15 @@ $overlap: 34px;
   position: absolute;
   top: 50%;
   z-index: 3;
-  width: 44px;
-  height: 44px;
   margin-top: -22px;
-  padding: 12px;
-  cursor: pointer;
-  background: radial-gradient(closest-side, rgba(4, 10, 12, 0.85) 60%, transparent);
-  border: none;
-  border-radius: 50%;
-  transition: opacity 200ms ease;
-
-  img {
-    display: block;
-    width: 20px;
-    height: auto;
-  }
-
-  &:disabled {
-    opacity: 0;
-    pointer-events: none;
-  }
-
-  &:focus-visible {
-    outline: 2px solid $primary-color-highlight;
-    outline-offset: 2px;
-  }
 }
 
 .rowArrowLeft {
   left: 0;
-
-  img {
-    transform: rotate(90deg);
-  }
 }
 
 .rowArrowRight {
   right: 0;
-
-  img {
-    transform: rotate(-90deg);
-  }
 }
 
 @media (max-width: $breakpoint-tablet) {
@@ -181,6 +173,24 @@ $overlap: 34px;
     transform: none;
     scroll-snap-align: center;
   }
+}
+
+// A straight row placed directly in the parent's scrolling flex row. The parent sets --row-cell (the
+// widest a card may be) and --row-card-height (the tallest a card may be); each card is as large as both
+// allow, and lines up with the parent's scroll padding when swiped to.
+.row {
+  display: contents;
+}
+
+.row .slot,
+.row .slot:hover,
+.row .slot:has(:focus-visible) {
+  --card-size: min(var(--row-cell), calc(var(--row-card-height) / var(--card-height-share)));
+  width: var(--card-size);
+  margin: 0;
+  transform: none;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
 }
 
 @media (prefers-reduced-motion: reduce) {

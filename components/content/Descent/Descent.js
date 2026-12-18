@@ -63,6 +63,15 @@ export default function Descent() {
   const rockCanvasRef = useRef(null);
 
   useEffect(() => {
+    const root = document.documentElement;
+    const cancel = whenIdleAfterLoad(() => root.classList.add('rock-ready'));
+    return () => {
+      cancel();
+      root.classList.remove('rock-ready');
+    };
+  }, []);
+
+  useEffect(() => {
     if (prefersStaticScene()) return;
 
     let rockLight = null;
@@ -279,7 +288,7 @@ export default function Descent() {
   }, []);
 
   return (
-    <div ref={layersRef} aria-hidden="true">
+    <div ref={layersRef} data-defer-rock aria-hidden="true">
       <canvas ref={rockCanvasRef} className={styles.rock} />
       <div className={styles.darkness} />
       <div className={styles.lightTint} />

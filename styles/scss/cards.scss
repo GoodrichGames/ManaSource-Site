@@ -1,0 +1,5 @@
+@use "sass:math";
+
+// Card artwork proportions, as width divided by height.
+$class-card-width-share: math.div(2200, 3800);
+$action-card-width-share: math.div(3000, 4200);

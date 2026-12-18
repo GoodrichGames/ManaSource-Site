@@ -1,14 +1,15 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
-import ExportedImage from "next-image-export-optimizer";
+import { useRef, useState } from 'react';
+import LazyImage from '../LazyImage/LazyImage';
+import RowArrow, { useScrollEnds } from '../RowArrow/RowArrow';
 import styles from './CardFan.module.scss';
-import baseStyles from '../../Templates/BaseTemplate.module.scss';
-import arrowPic from '../../../public/icons/Arrow.webp';
 import useTilt from '../Tilt/useTilt';
 
 const FAN_DEGREES = 6;
 const FAN_DROP_PX = 8;
 
-const FanCard = ({ card, offset, backImage, onSelect, hasShine }) => {
+const DEFAULT_SIZES = "(max-width: 768px) 180px, 220px";
+
+const FanCard = ({ card, offset, backImage, onSelect, hasShine, sizes }) => {
   const [isFlipped, setIsFlipped] = useState(false);
   const tilt = useTilt(10);
   const canFlip = Boolean(backImage) && !onSelect;
@@ -43,12 +44,12 @@ const FanCard = ({ card, offset, backImage, onSelect, hasShine }) => {
         {...tilt}>
         <div className={styles.inner}>
           <div className={styles.front}>
-            <ExportedImage src={card.image} alt={card.alt} fill sizes="(max-width: 768px) 180px, 220px" className={styles.art} />
+            <LazyImage src={card.image} alt={card.alt} sizes={sizes} className={styles.art} />
             {hasShine && <div className={styles.shine} aria-hidden="true" />}
           </div>
           {canFlip && (
             <div className={styles.back} aria-hidden="true">
-              <ExportedImage src={backImage} alt="" fill sizes="(max-width: 768px) 180px, 220px" className={styles.art} />
+              <LazyImage src={backImage} alt="" sizes={sizes} className={styles.art} />
             </div>
           )}
         </div>
@@ -57,35 +58,11 @@ const FanCard = ({ card, offset, backImage, onSelect, hasShine }) => {
   );
 };
 
-const RowArrow = ({ direction, disabled, onClick }) => (
-  <button
-    type="button"
-    className={styles.rowArrow + " " + (direction < 0 ? styles.rowArrowLeft : styles.rowArrowRight)}
-    aria-label={direction < 0 ? "Previous card" : "Next card"}
-    disabled={disabled}
-    onClick={onClick}>
-    <ExportedImage src={arrowPic} alt="" width="1" height="1" unoptimized={true} sizes="20px" className={baseStyles.glow} />
-  </button>
-);
-
-const CardFan = ({ cards, shape = "action", backImage, onSelect, hasShine = true, hasArrows = false }) => {
+// layout "fan" spreads the cards in an arc. layout "row" lines them up straight inside the parent's own
+// scrolling row (see .row in CardFan.module.scss for the sizes the parent provides).
+const CardFan = ({ cards, shape = "action", layout = "fan", backImage, onSelect, hasShine = true, hasArrows = false, sizes = DEFAULT_SIZES }) => {
   const fanRef = useRef(null);
-  const [atStart, setAtStart] = useState(true);
-  const [atEnd, setAtEnd] = useState(false);
-
-  const updateEnds = useCallback(() => {
-    const fan = fanRef.current;
-    if (!fan) return;
-    setAtStart(fan.scrollLeft <= 1);
-    setAtEnd(fan.scrollLeft + fan.clientWidth >= fan.scrollWidth - 1);
-  }, []);
-
-  useEffect(() => {
-    if (!hasArrows) return;
-    updateEnds();
-    window.addEventListener('resize', updateEnds);
-    return () => window.removeEventListener('resize', updateEnds);
-  }, [hasArrows, updateEnds]);
+  const { atStart, atEnd } = useScrollEnds(fanRef, hasArrows);
 
   const step = (direction) => {
     const fan = fanRef.current;
@@ -101,10 +78,10 @@ const CardFan = ({ cards, shape = "action", backImage, onSelect, hasShine = true
   const fan = (
     <div
       ref={fanRef}
-      className={styles.fan + " " + styles[shape] + (hasArrows ? " " + styles.withArrows : "")}
-      onScroll={hasArrows ? updateEnds : undefined}>
+      className={styles.fan + " " + styles[shape] + (layout === "row" ? " " + styles.row : "") + (hasArrows ? " " + styles.withArrows : "")}
+      style={{ "--fan-count": cards.length, "--fan-outer-angle": `${(cards.length - 1) / 2 * FAN_DEGREES}deg` }}>
       {cards.map((card, i) => (
-        <FanCard key={card.alt} card={card} offset={i - (cards.length - 1) / 2} backImage={backImage} onSelect={onSelect} hasShine={hasShine} />
+        <FanCard key={card.alt} card={card} offset={i - (cards.length - 1) / 2} backImage={backImage} onSelect={onSelect} hasShine={hasShine} sizes={sizes} />
       ))}
     </div>
   );
@@ -112,9 +89,9 @@ const CardFan = ({ cards, shape = "action", backImage, onSelect, hasShine = true
   if (!hasArrows) return fan;
   return (
     <div className={styles.fanWrap}>
-      <RowArrow direction={-1} disabled={atStart} onClick={() => step(-1)} />
+      <RowArrow direction={-1} disabled={atStart} onClick={() => step(-1)} className={styles.rowArrow + " " + styles.rowArrowLeft} />
       {fan}
-      <RowArrow direction={1} disabled={atEnd} onClick={() => step(1)} />
+      <RowArrow direction={1} disabled={atEnd} onClick={() => step(1)} className={styles.rowArrow + " " + styles.rowArrowRight} />
     </div>
   );
 };

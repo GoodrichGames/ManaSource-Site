@@ -19,7 +19,7 @@ const SOCIAL_LINKS = [
 const faqs = [
   {
     question: 'When is Mana Source coming out?',
-    answer: 'Mana Source is coming to Kickstarter in early 2027. Sign up on the home page to hear when the campaign launches.',
+    answer: 'Mana Source is coming to Kickstarter in 2027. Sign up on the home page to hear when the campaign launches.',
   },
   {
     question: 'How many players, and how long does it take?',

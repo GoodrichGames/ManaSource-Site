@@ -1,0 +1,36 @@
+@use "../../../styles/scss/colors.scss" as *;
+
+.arrow {
+  width: 44px;
+  height: 44px;
+  padding: 12px;
+  cursor: pointer;
+  background: radial-gradient(closest-side, rgba(4, 10, 12, 0.85) 60%, transparent);
+  border: none;
+  border-radius: 50%;
+  transition: opacity 200ms ease;
+
+  img {
+    display: block;
+    width: 20px;
+    height: auto;
+  }
+
+  &:disabled {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $primary-color-highlight;
+    outline-offset: 2px;
+  }
+}
+
+.previous img {
+  transform: rotate(90deg);
+}
+
+.next img {
+  transform: rotate(-90deg);
+}

@@ -1,9 +1,11 @@
+import { loadTextureImage } from '../../../utils/textureImage';
+
 const TILE_PX = 1024;
 const SHADE_RGB = [2 / 255, 4 / 255, 5 / 255];
 const SHADE_ALPHA = 0.6;
 const LIGHT_HEIGHT_PX = 140;
 const LIGHT_REACH_PX = 460;
-const RELIEF = 12;
+const RELIEF = 4;
 
 const VERTEX = `
 attribute vec2 corner;
@@ -37,13 +39,6 @@ void main() {
 }
 `;
 
-const loadImage = (src) => new Promise((resolve, reject) => {
-  const image = new Image();
-  image.onload = () => resolve(image);
-  image.onerror = reject;
-  image.src = src;
-});
-
 const compile = (gl, type, source) => {
   const shader = gl.createShader(type);
   gl.shaderSource(shader, source);
@@ -71,7 +66,7 @@ export default async function createRockLight(canvas, { rockSrc, normalSrc }) {
 
   let images;
   try {
-    images = await Promise.all([loadImage(rockSrc), loadImage(normalSrc)]);
+    images = await Promise.all([loadTextureImage(rockSrc), loadTextureImage(normalSrc, { isColour: false })]);
   } catch {
     return null;
   }

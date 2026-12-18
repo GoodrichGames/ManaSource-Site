@@ -2,13 +2,12 @@ import { useEffect, useRef, useState } from 'react';
 import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 import styles from '../../Templates/BaseTemplate.module.scss';
 import { whenIdleAfterLoad } from '../../../utils/afterLoad';
+import { NEAR_VIEWPORT_MARGIN } from '../../../utils/nearViewport';
 
 const ART_ZOOM = 0.1;
 const PARALLAX_PX = 140;
 
-const NEAR_MARGIN = '150% 0px';
-
-const STANDARD_ART_WIDTH = 1920;
+const STANDARD_ART_WIDTH = 2048;
 
 const SectionArt = ({ classes = "", anchorRef, parallax = PARALLAX_PX, zoom = ART_ZOOM, isEager = false, children }) => {
   const frameRef = useRef(null);
@@ -25,7 +24,7 @@ const SectionArt = ({ classes = "", anchorRef, parallax = PARALLAX_PX, zoom = AR
     if (isEager) return;
     const observer = new IntersectionObserver(([entry]) => {
       if (entry.isIntersecting) markReady();
-    }, { rootMargin: NEAR_MARGIN });
+    }, { rootMargin: NEAR_VIEWPORT_MARGIN });
     function markReady() {
       observer.disconnect();
       setIsArtReady(true);

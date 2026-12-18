@@ -32,6 +32,7 @@ import EmailSignup from './../components/content/EmailSignup/EmailSignup';
 import InfoBox from './../components/content/InfoBox/InfoBox';
 import YoutubeEmbed from './../components/content/YoutubeEmbed/YoutubeEmbed';
 import LandingAnimation from '../components/content/LandingAnimation/DeferredLandingAnimation';
+import HydrateWhenNear from '../components/content/HydrateWhenNear/HydrateWhenNear';
 
 export default function Home() {
   const ruinsWindowRef = useRef(null);
@@ -54,7 +55,7 @@ export default function Home() {
           </div>
           {/* <YoutubeEmbed videoId="h9tHSCE1T84" width="1920" height="1080" isAutoplay={true} frameborder={false} controls={false} mute={true} showinfo={false} /> */}
           <h2 className={styles.ruinsPitch}>
-            <span className={styles.ruinsPitchLine}><BrandName large /> is an adventure board game with a story-driven campaign, dual-class character building, and simultaneous turns coming to Kickstarter in early 2027.</span>
+            <span className={styles.ruinsPitchLine}><BrandName large /> is an adventure board game with a story-driven campaign, dual-class character building, and simultaneous turns coming to Kickstarter in 2027.</span>
             <span className={styles.ruinsCall}>You&apos;ll need to work together if you&apos;re going to survive.</span>
           </h2>
           <ScrollArrow href="#signup" classes={styles.sectionArrow} />
@@ -83,13 +84,15 @@ export default function Home() {
                 </div>
               </div>
             </div>
-            <TurnRound />
-            <LearnToPlay />
+            <HydrateWhenNear><TurnRound /></HydrateWhenNear>
+            <HydrateWhenNear><LearnToPlay /></HydrateWhenNear>
             <h4 className={styles.groupTitle}>Classes</h4>
-            <ClassHand />
-            <div className={styles.maxW500 + " " + styles.center}>
-              <EmailSignup ctaText="Start your adventure!" />
-            </div>
+            <HydrateWhenNear>
+              <ClassHand />
+              <div className={styles.maxW500 + " " + styles.center}>
+                <EmailSignup ctaText="Start your adventure!" />
+              </div>
+            </HydrateWhenNear>
             <div className={styles.tCenter + " " + styles.maxW960 + " " + styles.center}>
               <ScrollArrow href="#learnmore" classes={styles.sectionArrow} preload={true} />
             </div>
@@ -99,7 +102,7 @@ export default function Home() {
       <div id="learnmore" className={styles.anchorTarget}></div>
       <ContentSection>
         <SectionHeading>About Mana Source</SectionHeading>
-        <AboutPanels />
+        <HydrateWhenNear><AboutPanels /></HydrateWhenNear>
         <span className="spacer1" aria-hidden="true"></span>
         <ScrollArrow href="#about" classes={styles.sectionArrow} />
         <span className="spacer2" aria-hidden="true"></span>
@@ -107,6 +110,7 @@ export default function Home() {
       <div id="about" className={styles.anchorTarget}></div>
       <ContentSection>
         <SectionHeading>Meet the Team</SectionHeading>
+        <HydrateWhenNear>
         <ContentItem classes={styles.artSection + " " + styles.fullW}>
           <SectionArt classes={styles.moonlightArt} parallax={360} zoom={0.2} />
           <span className="spacer1" aria-hidden="true"></span>
@@ -235,13 +239,15 @@ export default function Home() {
           <ScrollArrow href="#news" classes={styles.sectionArrow} />
           <br /><br />
         </ContentItem>
+        </HydrateWhenNear>
       </ContentSection >
       <div id="news" className={styles.anchorTarget}></div>
       <ContentSection>
+        <HydrateWhenNear>
         <ContentItem classes={styles.tCenter}>
           <span className="spacer2" aria-hidden="true"></span>
           <h2 className={styles.tCenter + " " + styles.medWPadding}>
-            <div className={styles.mB10}><BrandName /> is coming to Kickstarter in early 2027.</div>
+            <div className={styles.mB10}><BrandName /> is coming to Kickstarter in 2027.</div>
           </h2>
           <div className={styles.maxW500 + " " + styles.center}>
             <EmailSignup ctaText="Start your adventure!" />
@@ -259,6 +265,7 @@ export default function Home() {
           </InfoBox>
           <span className="spacer4" aria-hidden="true"></span>
         </ContentItem>
+        </HydrateWhenNear>
       </ContentSection>
     </BaseLayout >
   );

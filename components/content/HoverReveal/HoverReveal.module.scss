@@ -1,12 +1,12 @@
 @use "../../../styles/scss/breakpoints.scss" as *;
 
+// Title and description share one grid cell, so the card grows to fit the longer of the two.
 .container {
   position: relative;
   height: 100%;
   width: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  display: grid;
+  place-items: center;
   text-align: center;
   cursor: pointer;
   overflow: hidden;
@@ -19,6 +19,11 @@
   z-index: 2;
   padding: 2rem;
   color: white;
+}
+
+.title,
+.description {
+  grid-area: 1 / 1;
 }
 
 .title {
@@ -34,9 +39,10 @@
   opacity: 0;
   max-width: 40rem;
   margin: 0 auto;
-  position: absolute;
   z-index: 2;
   padding: 20px;
+  box-sizing: border-box;
+  width: 100%;
 }
 
 .overlay {

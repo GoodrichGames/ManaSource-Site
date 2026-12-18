@@ -1,10 +1,22 @@
+@use "sass:math";
 @use "../../../styles/scss/colors.scss" as *;
-@use "../../../styles/scss/breakpoints.scss" as *;
+@use "../../../styles/scss/cards.scss" as *;
+
+$stage-padding: 24px;
+$side-gap: 48px;
+$stacked-gap: 16px;
+$side-card-height: min(90vh, calc(100vh - #{2 * $stage-padding}), 1080px);
+// The least space beside and between the two cards on screen in the swipe row.
+$swipe-min-gap: 24px;
+// Room kept clear above the swipe row for the close button (16px from the top, 44px tall), and the
+// same below it so the cards sit centred on the screen, level with the arrows.
+$swipe-clearance: 72px;
 
 .backdrop {
   position: fixed;
   inset: 0;
-  z-index: 8000;
+  // Above the privacy banner (ConsentProvider.module.scss).
+  z-index: 10001;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -14,32 +26,106 @@
   backdrop-filter: blur(6px);
 }
 
+// Landscape screens show the class card beside its action cards; portrait screens stack them.
+// --examples-height is measured by ClassHand.js so the stacked card leaves room for the action cards.
 .stage {
   position: relative;
   display: flex;
   align-items: center;
-  gap: 48px;
-  padding: 24px;
+  gap: $side-gap;
+  max-width: 100%;
+  padding: $stage-padding;
 
-  @media (max-width: $breakpoint-desktop) {
+  @media (orientation: portrait) {
     flex-direction: column;
-    gap: 16px;
+    gap: $stacked-gap;
     margin: auto 0;
   }
+}
+
+// Tablets (see SWIPE_QUERY in ClassHand.js): the class card and its action cards sit in one row, two to
+// a screen, and the visitor swipes one card along at a time. Each card is as large as half the screen
+// and the height between the clearances allow. A pair of action cards has equal space at each edge and
+// between them, so the cards either side sit just off screen. The opening pair (class card and first
+// action card) is centred as a whole with the same gap; while the row is at its start the edge bands
+// beside it are masked, so the next card does not show.
+.stage.swipe {
+  flex-direction: row;
+  gap: var(--row-gap);
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  --row-cell: calc((100vw - #{3 * $swipe-min-gap}) / 2);
+  --row-card-height: calc(100vh - #{2 * $swipe-clearance});
+  --row-card-height: calc(100dvh - #{2 * $swipe-clearance});
+  --class-width: min(var(--row-cell), calc(var(--row-card-height) * #{$class-card-width-share}));
+  --action-width: min(var(--row-cell), calc(var(--row-card-height) * #{$action-card-width-share}));
+  --row-gap: calc((100vw - 2 * var(--action-width)) / 3);
+  --opening-inset: calc((100vw - var(--class-width) - var(--action-width) - var(--row-gap)) / 2);
+  --edge: var(--row-gap);
+  --edge-mask: linear-gradient(to right,
+    transparent var(--edge), #000 var(--edge),
+    #000 calc(100% - var(--edge)), transparent calc(100% - var(--edge)));
+  padding: $swipe-clearance var(--row-gap) $swipe-clearance var(--opening-inset);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline-start: var(--row-gap);
+  scrollbar-width: none;
+  -webkit-mask-image: var(--edge-mask);
+  mask-image: var(--edge-mask);
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+
+  .bigCard {
+    width: var(--class-width);
+    height: auto;
+    margin: 0;
+    scroll-margin-inline-start: calc(var(--opening-inset) - var(--row-gap));
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+  }
+
+  .examples {
+    display: contents;
+  }
+
+  &.atStart {
+    --edge: var(--opening-inset);
+  }
+}
+
+.swipeArrow {
+  position: absolute;
+  top: 50%;
+  z-index: 1;
+  margin-top: -22px;
+}
+
+.swipePrevious {
+  left: 4px;
+}
+
+.swipeNext {
+  right: 4px;
 }
 
 .bigCard {
   position: relative;
   flex: 0 0 auto;
-  height: min(90vh, 1080px);
-  aspect-ratio: 2200 / 3800;
+  height: $side-card-height;
+  aspect-ratio: $class-card-width-share;
   border-radius: 14px;
   overflow: hidden;
   box-shadow: 0 0 0 1px rgba(240, 220, 156, 0.4), 0 24px 70px rgba(0, 0, 0, 0.9);
 
-  @media (max-width: $breakpoint-desktop) {
+  @media (orientation: portrait) {
     height: auto;
-    width: min(92vw, 560px);
+    width: min(92vw, 560px, calc((100vh - #{2 * $stage-padding + $stacked-gap} - var(--examples-height, 0px)) * #{$class-card-width-share}));
+    width: min(92vw, 560px, calc((100dvh - #{2 * $stage-padding + $stacked-gap} - var(--examples-height, 0px)) * #{$class-card-width-share}));
   }
 }
 
@@ -48,7 +134,14 @@
 }
 
 .examples {
+  min-width: 0;
   text-align: center;
+  --fan-room: calc(100vw - #{2 * $stage-padding + $side-gap} - #{$side-card-height} * #{$class-card-width-share});
+
+  @media (orientation: portrait) {
+    max-width: 100%;
+    --fan-room: calc(100vw - #{2 * $stage-padding});
+  }
 }
 
 .close {

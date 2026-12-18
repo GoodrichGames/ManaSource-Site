@@ -1,6 +1,6 @@
 import { useRef } from 'react';
 import { useInView } from 'framer-motion';
-import ExportedImage from "next-image-export-optimizer";
+import LazyImage from '../LazyImage/LazyImage';
 import styles from './TurnRound.module.scss';
 import cardBackPic from '../../../public/images/cards/card-back.webp';
 import bladestormPic from '../../../public/images/cards/action-bladestorm.webp';
@@ -35,10 +35,10 @@ const TurnRound = () => {
             <div className={styles.card}>
               <div className={styles.inner}>
                 <div className={styles.back} aria-hidden="true">
-                  <ExportedImage src={cardBackPic} alt="" fill sizes={CARD_SIZES} className={styles.art} />
+                  <LazyImage src={cardBackPic} alt="" sizes={CARD_SIZES} className={styles.art} />
                 </div>
                 <div className={styles.face}>
-                  <ExportedImage src={play.image} alt={play.alt} fill sizes={CARD_SIZES} className={styles.art} />
+                  <LazyImage src={play.image} alt={play.alt} sizes={CARD_SIZES} className={styles.art} />
                 </div>
               </div>
             </div>

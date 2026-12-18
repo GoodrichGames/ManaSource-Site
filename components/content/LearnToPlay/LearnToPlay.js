@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { useInView, useReducedMotion } from 'framer-motion';
-import ExportedImage from "next-image-export-optimizer";
+import LazyImage from '../LazyImage/LazyImage';
 import styles from './LearnToPlay.module.scss';
 import knightClassPic from '../../../public/images/cards/class-knight.webp';
 import wardenClassPic from '../../../public/images/cards/class-warden.webp';
@@ -107,7 +107,7 @@ const LearnToPlay = () => {
                 key={playerClass.name}
                 className={styles.classCard + (pair.includes(i) ? " " + styles.picked : "")}
                 style={{ "--i": i - (CLASSES.length - 1) / 2 }}>
-                <ExportedImage src={playerClass.image} alt="" fill sizes={SMALL_CARD} className={styles.art} />
+                <LazyImage src={playerClass.image} alt="" sizes={SMALL_CARD} className={styles.art} />
               </div>
             ))}
           </div>
@@ -123,14 +123,14 @@ const LearnToPlay = () => {
             className={styles.visual + " " + styles.dealVisual + (shownCount === HAND_SIZE ? " " + styles.full : "")}
             aria-hidden="true">
             <div className={styles.deck}>
-              <ExportedImage src={cardBackPic} alt="" fill sizes={SMALL_CARD} className={styles.art} />
+              <LazyImage src={cardBackPic} alt="" sizes={SMALL_CARD} className={styles.art} />
             </div>
             {hand.map((image, i) => (
               <div
                 key={i}
                 className={styles.handCard + (i < shownCount ? " " + styles.dealt : "")}
                 style={{ "--i": i - (HAND_SIZE - 1) / 2 }}>
-                <ExportedImage src={image} alt="" fill sizes={SMALL_CARD} className={styles.art} />
+                <LazyImage src={image} alt="" sizes={SMALL_CARD} className={styles.art} />
               </div>
             ))}
             <span key={shownCount} className={styles.count}>{shownCount} / {HAND_SIZE}</span>
@@ -145,7 +145,7 @@ const LearnToPlay = () => {
             aria-hidden="true">
             {edgeHand.map((image, i) => (
               <div key={i} className={styles.edgeCard + (i === 1 ? " " + styles.edgePlayed : "")} style={{ "--i": i - 1 }}>
-                <ExportedImage src={image} alt="" fill sizes={SMALL_CARD} className={styles.art} />
+                <LazyImage src={image} alt="" sizes={SMALL_CARD} className={styles.art} />
               </div>
             ))}
           </div>

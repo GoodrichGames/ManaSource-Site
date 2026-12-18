@@ -47,7 +47,7 @@
         display: block;
         font-family: $font-family_2;
         font-size: 16px;
-        font-weight: normal;
+        font-weight: 700;
         height: 98px;
         letter-spacing: 0.07em;
         line-height: 104px;
@@ -152,12 +152,13 @@
           background-size: 512.35% auto;
           box-sizing: border-box;
           display: flex;
-          font-size: clamp(9px, 2.8vw, 14px);
+          font-size: clamp(8px, 2.8vw, 14px);
           height: 7.395vw;
           justify-content: center;
+          letter-spacing: 0.04em;
           line-height: 1.1;
           overflow-wrap: anywhere;
-          padding: 0 4px;
+          padding: 0 2px;
           width: 100%;
         }
 
@@ -239,26 +240,13 @@
   .navigation {
     ul {
       li {
-      a,
+        a,
         .menu1,
         .menu2,
         .menu3,
         .menu4,
         .menu5 {
-          align-items: center;
-          background-color: #070707;
-          background-image: url(../../../public/images/nextImageExportOptimizer/Menu2-opt-1920.WEBP);
-          background-repeat: no-repeat;
-          background-size: 512.35% auto;
-          box-sizing: border-box;
-          display: flex;
-          font-size: clamp(9px, 2.8vw, 14px);
           height: 8.395vw;
-          justify-content: center;  
-          line-height: 1.1;
-          overflow-wrap: anywhere;
-          padding: 0 4px;
-          width: 100%;
         }
       }
     }

@@ -39,7 +39,7 @@
 }
 
 .lightTint {
-  background: radial-gradient(circle at var(--light-x, -9999px) var(--light-y, -9999px), rgba(255, 214, 150, 0.14), transparent var(--light-outer, 460px));
+  background: radial-gradient(circle at var(--light-x, -9999px) var(--light-y, -9999px), rgba(255, 214, 150, 0.035), transparent var(--light-outer, 460px));
   mix-blend-mode: screen;
   opacity: var(--depth-dark, 0);
 }

@@ -24,6 +24,7 @@ import ContentItem from './../components/content/ContentSection/ContentItem';
 import ContentSection from './../components/content/ContentSection/ContentSection';
 import InfoBox from './../components/content/InfoBox/InfoBox';
 import LandingAnimation from '../components/content/LandingAnimation/DeferredLandingAnimation';
+import HydrateWhenNear from '../components/content/HydrateWhenNear/HydrateWhenNear';
 
 export default function Landing() {
   const ruinsWindowRef = useRef(null);
@@ -31,7 +32,7 @@ export default function Landing() {
   return (
     <NoNavTemplate
       title="Mana Source — Kickstarter Preview"
-      description="Discover Mana Source, a story-driven fantasy adventure board game for 1–4 players coming to Kickstarter in early 2027."
+      description="Discover Mana Source, a story-driven fantasy adventure board game for 1–4 players coming to Kickstarter in 2027."
       classes={styles.layered}
     >
       <GameSchema />
@@ -49,7 +50,7 @@ export default function Landing() {
             <YoutubeEmbed videoId="h9tHSCE1T84" width="900" height="508" isAutoplay={false} controls={true} coverImage={cavePic} />
           </div>
           <h2 className={styles.ruinsPitch}>
-            <span className={styles.ruinsPitchLine}><BrandName large /> is an adventure board game with a story-driven campaign, dual-class character building, and simultaneous turns coming to Kickstarter in early 2027.</span>
+            <span className={styles.ruinsPitchLine}><BrandName large /> is an adventure board game with a story-driven campaign, dual-class character building, and simultaneous turns coming to Kickstarter in 2027.</span>
             <span className={styles.ruinsCall}>You&apos;ll need to work together if you&apos;re going to survive.</span>
           </h2>
           <ScrollArrow href="#signup" classes={styles.sectionArrow} />
@@ -78,13 +79,15 @@ export default function Landing() {
                 </div>
               </div>
             </div>
-            <TurnRound />
-            <LearnToPlay />
+            <HydrateWhenNear><TurnRound /></HydrateWhenNear>
+            <HydrateWhenNear><LearnToPlay /></HydrateWhenNear>
             <h4 className={styles.groupTitle}>Classes</h4>
-            <ClassHand />
-            <div className={styles.maxW500 + " " + styles.center}>
-              <EmailSignup ctaText="Start your adventure!" />
-            </div>
+            <HydrateWhenNear>
+              <ClassHand />
+              <div className={styles.maxW500 + " " + styles.center}>
+                <EmailSignup ctaText="Start your adventure!" />
+              </div>
+            </HydrateWhenNear>
             <div className={styles.tCenter + " " + styles.maxW960 + " " + styles.center}>
               <ScrollArrow href="#learnmore" classes={styles.sectionArrow} preload={true} />
             </div>
@@ -94,7 +97,7 @@ export default function Landing() {
       <div id="learnmore" className={styles.anchorTarget}></div>
       <ContentSection>
         <SectionHeading>About Mana Source</SectionHeading>
-        <AboutPanels />
+        <HydrateWhenNear><AboutPanels /></HydrateWhenNear>
         <span className="spacer1" aria-hidden="true"></span>
       </ContentSection>
       <ContentSection>

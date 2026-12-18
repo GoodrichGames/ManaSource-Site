@@ -3,6 +3,16 @@
 @use "../../styles/scss/breakpoints.scss" as *;
 @use "../../styles/scss/ornaments.scss" as *;
 
+// Heading banners are $height tall on one line and grow when the heading wraps.
+// The 2px allows for the 1px top and bottom borders.
+@mixin banner-height($height) {
+  $line-height: 1.25em;
+  min-height: $height;
+  line-height: $line-height;
+  padding-top: calc((#{$height} - 2px - #{$line-height}) / 2);
+  padding-bottom: calc((#{$height} - 2px - #{$line-height}) / 2);
+}
+
 .backgroundWrap {
   position: relative;
   overflow: hidden;
@@ -95,7 +105,10 @@
   object-fit: cover;
 }
 
+// Lifts page content above the cave scene's darkness layer (Descent.module.scss). A section deferred by
+// HydrateWhenNear sits one wrapper deeper, so its children are lifted the same way.
 .layered :where(.main section > div) > *:not(:has(.artFrame)),
+.layered :where(.main section > div > [data-deferred]) > *:not(:has(.artFrame)),
 .layered :where(.artSection) > *:not(.artFrame) {
   position: relative;
   z-index: 2;
@@ -308,7 +321,7 @@ $ruins-torch-window-y: 141px;
   --art-aspect: 1.649;
 
   .artImage {
-    background-image: url(../../public/images/nextImageExportOptimizer/RedSky-opt-1920.WEBP);
+    background-image: url(../../public/images/nextImageExportOptimizer/RedSky-opt-2048.WEBP);
   }
 
   &.artHiRes .artImage {
@@ -320,7 +333,7 @@ $ruins-torch-window-y: 141px;
   --art-aspect: 1.334;
 
   .artImage {
-    background-image: url(../../public/images/nextImageExportOptimizer/TwistedHighlands-opt-1920.WEBP);
+    background-image: url(../../public/images/nextImageExportOptimizer/TwistedHighlands-opt-2048.WEBP);
   }
 
   &.artHiRes .artImage {
@@ -332,7 +345,7 @@ $ruins-torch-window-y: 141px;
   --art-aspect: 1.5;
 
   .artImage {
-    background-image: url(../../public/images/nextImageExportOptimizer/Cultists-opt-1920.WEBP);
+    background-image: url(../../public/images/nextImageExportOptimizer/Cultists-opt-2048.WEBP);
   }
 
   &.artHiRes .artImage {
@@ -357,7 +370,7 @@ $ruins-torch-window-y: 141px;
 
 .ruinsHook,
 .ruinsPitch {
-  font-family: "El Messiri", $font-family_2;
+  font-family: $font-family_2;
   color: $white;
   text-shadow: 0 1px 3px #000, 0 0 12px #000, 0 0 28px rgba(0, 0, 0, 0.9);
   margin-left: auto;
@@ -433,7 +446,7 @@ $ruins-torch-window-y: 141px;
 .main h4.groupTitle {
   margin: 1.5rem 0 0.5rem;
   color: $gold-light;
-  font-family: "El Messiri", $font-family_2;
+  font-family: $font-family_2;
   font-size: 1.5rem;
   font-weight: 600;
   letter-spacing: 0.12em;
@@ -503,7 +516,7 @@ $ruins-torch-window-y: 141px;
   h2 {
     margin: 0 0 4px;
     color: $gold-light;
-    font-family: "El Messiri", $font-family_2;
+    font-family: $font-family_2;
     font-weight: 600;
     text-shadow: 0 1px 3px #000;
   }
@@ -665,11 +678,11 @@ $ruins-torch-window-y: 141px;
     font-family: "Arkhip", $font-family_2;
     font-size: 1.6rem;
     font-weight: normal;
-    height: 50px;
     letter-spacing: 0.07em;
-    line-height: 50px;
     margin: 0px;
-    padding: 0 19px;
+    padding-left: 19px;
+    padding-right: 19px;
+    @include banner-height(50px);
     text-transform: uppercase;
   }
 
@@ -678,12 +691,12 @@ $ruins-torch-window-y: 141px;
     color: $white;
     font-family: $font-family_2;
     font-size: 1.6rem;
-    font-weight: normal;
-    height: 50px;
+    font-weight: 700;
     letter-spacing: 0.07em;
-    line-height: 50px;
     margin: 0px;
-    padding: 0 19px;
+    padding-left: 19px;
+    padding-right: 19px;
+    @include banner-height(50px);
     text-transform: uppercase;
     display: block;
   }
@@ -1202,8 +1215,7 @@ $ruins-torch-window-y: 141px;
       h3,
       .SectionHeader {
         font-size: 1.25rem;
-        height: 42px;
-        line-height: 42px;
+        @include banner-height(42px);
       }
     }
   }
@@ -1263,8 +1275,8 @@ $ruins-torch-window-y: 141px;
   font-family: "Arkhip";
 }
 
-.fontPhilosopher {
-  font-family: "Philosopher";
+.fontElMessiri {
+  font-family: "El Messiri";
 }
 
 .emphasisCtn {

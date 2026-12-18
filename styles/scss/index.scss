@@ -25,6 +25,11 @@ body {
   scroll-behavior: smooth;
 }
 
+html:not(.rock-ready):has([data-defer-rock]),
+html:not(.rock-ready):has([data-defer-rock]) body {
+  background-image: linear-gradient(rgba(2, 4, 5, 0.6), rgba(2, 4, 5, 0.6));
+}
+
 body {
   font-size: 1.1rem;
   overflow-x: hidden;

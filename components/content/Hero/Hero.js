@@ -154,7 +154,7 @@ const Hero = ({ overlayClasses = "", children }) => {
             </div>
           </div>
           <span className="spacer2" aria-hidden="true"></span>
-          <p className={styles.fontPhilosopher}>
+          <p className={styles.fontElMessiri}>
             <em>
               For thousands of years nations have fought for <strong>mana wells</strong>, which are now essential to modern life. <br />
               Each nation has unique weapons, talents, and battlefield-warping effects to emerge victorious.<br />

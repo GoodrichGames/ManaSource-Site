@@ -41,7 +41,7 @@ export default function PressKit() {
             <p><strong>Players:</strong> 1-4</p>
             <p><strong>Age:</strong> 13+</p>
             <p><strong>Play Time:</strong> 60-180 minutes (Adventure/Skirmish), 20-30 minutes (Clash)</p>
-            <p><strong>Status:</strong> Coming to Kickstarter in early 2027</p>
+            <p><strong>Status:</strong> Coming to Kickstarter in 2027</p>
           </InfoBox>
         </ContentItem>
       </ContentSection>
