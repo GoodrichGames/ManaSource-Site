@@ -2,7 +2,8 @@ import { GoogleAnalytics } from '@next/third-parties/google';
 import Link from 'next/link';
 import { createContext, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { fetchPriorConsentRequirement } from '../../../utils/privacyConsent';
-import { clearMetaPixelCookies, isMetaPixelConfigured } from '../../../utils/metaPixel';
+import { clearCookies } from '../../../utils/cookies';
+import { META_COOKIE_PREFIXES, isMetaPixelConfigured } from '../../../utils/metaPixel';
 import MetaPixel from './MetaPixel';
 import styles from './ConsentProvider.module.scss';
 
@@ -10,6 +11,7 @@ const STORAGE_KEY = 'mana-source-privacy-consent-v1';
 const REGION_LOOKUP_TIMEOUT_MS = 3000;
 const ASK_DELAY_MS = 5000;
 const ALLOWED_CHOICES = new Set(['accepted', 'rejected']);
+const OPTIONAL_COOKIE_PREFIXES = ['_ga', ...META_COOKIE_PREFIXES];
 const ConsentContext = createContext({
   isResolved: false,
   optionalContentAllowed: false,
@@ -32,14 +34,6 @@ const storeChoice = (choice) => {
   } catch (_) {
     // The in-memory choice still applies for this visit when storage is unavailable.
   }
-};
-
-const clearAnalyticsCookies = () => {
-  document.cookie.split(';').forEach((cookie) => {
-    const name = cookie.split('=')[0].trim();
-    if (!name.startsWith('_ga')) return;
-    document.cookie = `${name}=; Max-Age=0; path=/; SameSite=Lax`;
-  });
 };
 
 export const useConsent = () => useContext(ConsentContext);
@@ -65,6 +59,9 @@ const ConsentProvider = ({ children }) => {
 
       if (storedChoice) {
         window.clearTimeout(regionLookupTimer);
+        // A script that was already running can write its cookies again while the page reloads after a
+        // rejection. None is loaded at this point, so removing them here is final.
+        if (storedChoice === 'rejected') clearCookies(OPTIONAL_COOKIE_PREFIXES);
         if (isActive) {
           setChoice(storedChoice);
           setIsResolved(true);
@@ -135,8 +132,7 @@ const ConsentProvider = ({ children }) => {
     storeChoice('rejected');
     setChoice('rejected');
     closeBanner();
-    clearAnalyticsCookies();
-    clearMetaPixelCookies();
+    clearCookies(OPTIONAL_COOKIE_PREFIXES);
 
     // Reloading removes a script that was loaded before a visitor withdrew consent.
     if (optionalScriptWasLoaded) window.location.reload();

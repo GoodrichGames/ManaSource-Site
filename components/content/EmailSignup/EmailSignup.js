@@ -32,12 +32,13 @@ const EmailSignup = (props) => {
   return (
     <MailchimpSubscribe
       url={signupUrl}
-      render={({ subscribe, status }) => (
+      render={({ subscribe, status, message }) => (
         <div>
           <SignupTracker status={status} location={props.location} />
           {status !== 'success' && <SignupForm
             ctaText={props.ctaText}
             status={status}
+            message={message}
             onValidated={formData => subscribe(formData)}
           />}
           {status === 'success' && <div className={styles.subscribed}>

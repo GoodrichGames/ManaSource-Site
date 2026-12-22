@@ -45,8 +45,8 @@ const PageTransition = () => {
       let url = pageLinkFrom(event);
       if (!url) return;
       if (router.basePath && url.startsWith(router.basePath)) url = url.slice(router.basePath.length) || '/';
+      // The click still reaches the link's own onClick. Next's Link does not navigate a prevented click.
       event.preventDefault();
-      event.stopPropagation();
       progress.current = { pendingUrl: url, isCovered: false };
       setPhase("cover");
       later(onCovered, COVER_MS);

@@ -4,7 +4,6 @@ import styles from '../components/Templates/BaseTemplate.module.scss';
 import ContentSection from '../components/content/ContentSection/ContentSection';
 import InfoBox from '../components/content/InfoBox/InfoBox';
 import YoutubeEmbed from "../components/content/YoutubeEmbed/YoutubeEmbed";
-import prefix from '../utils/prefix';
 import BaseTemplate from './../components/Templates/BaseTemplate';
 import ContentItem from './../components/content/ContentSection/ContentItem';
 import EmailSignup from './../components/content/EmailSignup/EmailSignup';

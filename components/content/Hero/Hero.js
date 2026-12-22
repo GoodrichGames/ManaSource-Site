@@ -97,7 +97,7 @@ const Hero = ({ overlayClasses = "", children }) => {
         }} />
       <span className={styles.logoGem} onClick={onGemClick} aria-hidden="true" />
       </span>
-      <h1 className="hidden">
+      <h1 className="visuallyHidden">
         Mana Source
       </h1>
     </motion.div>

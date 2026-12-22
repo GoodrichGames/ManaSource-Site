@@ -176,7 +176,7 @@ export default function About() {
             <span className="spacer1" aria-hidden="true"></span>
             <h3>100% human-made art and writing</h3>
             <p>
-              No AI-generated art, cards, or story anywhere in Mana Source. Every illustration comes from our artists, Nele Diel and Amanda Brack, and every word of the story is written by people.
+              No AI-generated art, cards, or story anywhere in Mana Source. Every illustration comes from our artists, Nele Diel, Amanda Brack, Angelo Adonis Chavez, and Olivia Hintz, and every word of the story is written by people.
             </p>
           </InfoBox>
         </ContentItem>
@@ -187,7 +187,7 @@ export default function About() {
         <ContentItem>
           <InfoBox>
             <p>
-              Paul started Mana Source because there were few games that combined story, gameplay, and character customization, and the ones that did were often too complex to get into or too expensive. Goodrich Games was founded in 2024 to publish it. The team is one designer, two lead artists, and one creature concept contributor.
+              Paul started Mana Source because there were few games that combined story, gameplay, and character customization, and the ones that did were often too complex to get into or too expensive. Goodrich Games was founded in 2024 to publish it. The team is one designer, two lead artists, two character and environment artists, and one creature concept contributor.
             </p>
             <span className="spacer1" aria-hidden="true"></span>
             <h3>Paul Goodrich — Founder &amp; Lead Designer</h3>
@@ -203,6 +203,16 @@ export default function About() {
             <h3>Amanda Brack — Lead Artist</h3>
             <p>
               Amanda is a NYC-based digital freelance illustrator who has worked on character designs, book covers, children&apos;s books, and more. See more of her work at <a href="https://www.amandabrack.art/">amandabrack.art</a>.
+            </p>
+            <span className="spacer1" aria-hidden="true"></span>
+            <h3>Angelo Adonis Chavez — Character and Environment Artist</h3>
+            <p>
+              Angelo is a freelance illustrator and concept artist based in the Philippines who enjoys working on fantasy illustrations and has done work for card and board games. See more of his work at <a href="https://www.artstation.com/bradixr">artstation.com/bradixr</a>.
+            </p>
+            <span className="spacer1" aria-hidden="true"></span>
+            <h3>Olivia Hintz — Character and Environment Artist</h3>
+            <p>
+              Olivia is a fantasy illustrator and freelance artist known for story-driven artwork. A classically trained painter with a BFA from Purchase College&apos;s Conservatory of Fine Art, she moved into digital illustration out of a passion for storytelling, worldbuilding, and immersive fantasy scenes. See more of her work at <a href="https://www.oliviahintz.com/">oliviahintz.com</a>.
             </p>
             <span className="spacer1" aria-hidden="true"></span>
             <h3>Sandi Goodrich — Creature Concepts</h3>

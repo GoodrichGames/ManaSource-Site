@@ -4,8 +4,9 @@ import InfoBox from '../components/content/InfoBox/InfoBox';
 import BaseTemplate from './../components/Templates/BaseTemplate';
 import ContentItem from './../components/content/ContentSection/ContentItem';
 import { isMetaPixelConfigured } from '../utils/metaPixel';
+import { isPushConfigured } from '../utils/push';
 
-const LAST_UPDATED = 'August 24, 2026';
+const LAST_UPDATED = 'December 21, 2026';
 
 export default function Privacy() {
   return (
@@ -70,11 +71,15 @@ export default function Privacy() {
               </>
             )}
 
-            <p><strong>Push notification subscriptions, if you opt in.</strong></p>
-            <p>
-              On the patch notes page you can opt in to browser notifications for balance changes and announcements. If you accept, your browser creates a subscription that lets us send you those notifications, and we store it along with the topics you chose. This requires an explicit permission prompt from your browser, and you can revoke it at any time in your browser settings.
-            </p>
-            <span className="spacer1" aria-hidden="true"></span>
+            {isPushConfigured && (
+              <>
+                <p><strong>Push notification subscriptions, if you opt in.</strong></p>
+                <p>
+                  On the patch notes page you can opt in to browser notifications for balance changes and announcements. If you accept, your browser creates a subscription that lets us send you those notifications, and we store it along with the topics you chose. This requires an explicit permission prompt from your browser, and you can revoke it at any time in your browser settings.
+                </p>
+                <span className="spacer1" aria-hidden="true"></span>
+              </>
+            )}
 
             <p><strong>What we do not collect.</strong></p>
             <p>
@@ -143,7 +148,7 @@ export default function Privacy() {
         <ContentItem>
           <InfoBox>
             <p>
-              We keep your email address until you unsubscribe or ask us to delete it. Analytics data is retained according to Google Analytics&apos; standard retention period. Push notification subscriptions last until you revoke the permission or the subscription expires.
+              We keep your email address until you unsubscribe or ask us to delete it. Analytics data is retained according to Google Analytics&apos; standard retention period.{isPushConfigured && ' Push notification subscriptions last until you revoke the permission or the subscription expires.'}
             </p>
           </InfoBox>
         </ContentItem>

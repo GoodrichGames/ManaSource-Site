@@ -185,10 +185,19 @@ const ClassHand = () => {
     setHasOpened(true);
     setChosen(card);
   };
-  const close = useCallback(() => {
-    setChosen(null);
-    openerRef.current?.focus();
-  }, []);
+  const close = useCallback(() => setChosen(null), []);
+
+  // The close-up is drawn outside #__next, so making #__next inert keeps the keyboard and screen readers
+  // in the close-up. An inert page can't take focus, so the opener is focused only once it is lifted.
+  useEffect(() => {
+    if (!chosen) return;
+    const page = document.getElementById('__next');
+    page.inert = true;
+    return () => {
+      page.inert = false;
+      openerRef.current.focus();
+    };
+  }, [chosen]);
 
   return (
     <>
